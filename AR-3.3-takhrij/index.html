@@ -46,22 +46,30 @@ model-viewer{width:100%;height:min(58vh,560px);min-height:340px;--poster-color:t
 .arbtn{position:absolute;right:12px;bottom:12px;background:#c9a227;color:#0b3b2e;border:0;border-radius:24px;padding:10px 16px;font:700 15px "Source Sans 3",sans-serif;cursor:pointer;min-height:44px}
 .arnote{margin:0;padding:8px 16px 12px;color:#e9e2c8;font-size:13px}
 .hint{position:absolute;left:12px;top:10px;color:#e9e2c8;font-size:13px}
+.card{position:absolute;left:12px;bottom:12px;width:min(360px,calc(100% - 24px));background:#f7f3e8;color:#14231d;border-top:6px solid var(--c,#c9a227);border-radius:8px;padding:12px 14px 12px;box-shadow:0 6px 24px #0007;z-index:5}
+.card h3{margin:0 34px 2px 0;font-size:18px;line-height:1.2}
+.card .ar{font-size:20px;color:var(--c)}
+.card p{margin:6px 0 0;font-size:15px;line-height:1.4}
+.card b{color:var(--c)}
+.card .x{position:absolute;right:6px;top:6px;width:36px;height:36px;border:0;background:transparent;font-size:24px;line-height:1;cursor:pointer;color:#14231d}
+.card .more{margin-top:8px;border:0;background:var(--c);color:#fff;border-radius:18px;padding:8px 14px;font:700 14px "Source Sans 3",sans-serif;cursor:pointer;min-height:40px}
 </style>
 <section class="stage" aria-label="Model 3D enam kaedah takhrij">
   <model-viewer id="mv" src="model.glb" alt="Model 3D enam pintu kaedah takhrij hadis mengelilingi tiang semakan di tengah"
     camera-controls touch-action="pan-y" interaction-prompt="none" shadow-intensity="1" exposure="1.05"
-    camera-orbit="20deg 64deg 0.78m" min-camera-orbit="auto 20deg 0.35m" max-camera-orbit="auto 88deg 1.1m"
-    camera-target="0m 0.07m 0m" field-of-view="32deg" ar ar-modes="webxr scene-viewer quick-look" ar-placement="floor">
-    <button class="hs" slot="hotspot-1" data-k="0" style="--c:#12708A" data-position="0.0000m 0.1270m 0.1550m" data-normal="0m 0m 1m" aria-label="Kaedah 1: Lafaz">1</button>
-    <button class="hs" slot="hotspot-2" data-k="1" style="--c:#2E7D4F" data-position="0.1342m 0.1270m 0.0775m" data-normal="0.866m 0m 0.5m" aria-label="Kaedah 2: Perawi pertama">2</button>
-    <button class="hs" slot="hotspot-3" data-k="2" style="--c:#B7791F" data-position="0.1342m 0.1270m -0.0775m" data-normal="0.866m 0m -0.5m" aria-label="Kaedah 3: Tema">3</button>
-    <button class="hs" slot="hotspot-4" data-k="3" style="--c:#A63D40" data-position="0.0000m 0.1270m -0.1550m" data-normal="0m 0m -1m" aria-label="Kaedah 4: Status hadis">4</button>
-    <button class="hs" slot="hotspot-5" data-k="4" style="--c:#3B4C8C" data-position="-0.1342m 0.1270m -0.0775m" data-normal="-0.866m 0m -0.5m" aria-label="Kaedah 5: Ciri khusus">5</button>
-    <button class="hs" slot="hotspot-6" data-k="5" style="--c:#4A5568" data-position="-0.1342m 0.1270m 0.0775m" data-normal="-0.866m 0m 0.5m" aria-label="Kaedah 6: Digital">6</button>
-    <button class="hs mid" slot="hotspot-0" data-k="6" data-position="0m 0.19m 0m" data-normal="0m 1m 0m" aria-label="Semak silang dan nilai status">Semak silang</button>
+    camera-orbit="20deg 64deg 0.85m" min-camera-orbit="auto 20deg 0.35m" max-camera-orbit="auto 88deg 1.1m"
+    camera-target="0m 0.09m 0m" field-of-view="32deg" ar ar-modes="webxr scene-viewer quick-look" ar-placement="floor">
+    <button class="hs" slot="hotspot-1" data-k="0" style="--c:#12708A" data-position="0.0000m 0.1650m 0.1600m" data-normal="0m 0m 1m" aria-label="Kaedah 1: Lafaz">1</button>
+    <button class="hs" slot="hotspot-2" data-k="1" style="--c:#2E7D4F" data-position="0.1386m 0.1650m 0.0800m" data-normal="0.866m 0m 0.5m" aria-label="Kaedah 2: Perawi pertama">2</button>
+    <button class="hs" slot="hotspot-3" data-k="2" style="--c:#B7791F" data-position="0.1386m 0.1650m -0.0800m" data-normal="0.866m 0m -0.5m" aria-label="Kaedah 3: Tema">3</button>
+    <button class="hs" slot="hotspot-4" data-k="3" style="--c:#A63D40" data-position="0.0000m 0.1650m -0.1600m" data-normal="0m 0m -1m" aria-label="Kaedah 4: Status hadis">4</button>
+    <button class="hs" slot="hotspot-5" data-k="4" style="--c:#3B4C8C" data-position="-0.1386m 0.1650m -0.0800m" data-normal="-0.866m 0m -0.5m" aria-label="Kaedah 5: Ciri khusus">5</button>
+    <button class="hs" slot="hotspot-6" data-k="5" style="--c:#4A5568" data-position="-0.1386m 0.1650m 0.0800m" data-normal="-0.866m 0m 0.5m" aria-label="Kaedah 6: Digital">6</button>
+    <button class="hs mid" slot="hotspot-0" data-k="6" data-position="0m 0.27m 0m" data-normal="0m 1m 0m" aria-label="Semak silang dan nilai status">Semak silang</button>
     <button class="arbtn" slot="ar-button">Letak di atas meja (AR)</button>
   </model-viewer>
   <p class="hint">Seret untuk memutar · cubit untuk zum · ketik nombor pada pintu</p>
+  <div class="card" id="card" hidden></div>
   <p class="arnote" id="arnote" hidden>Mod AR tersedia apabila laman ini dibuka terus di pelayar telefon daripada alamat web projek. Paparan 3D di sini berfungsi seperti biasa.</p>
 </section>
 
@@ -138,24 +146,27 @@ const K=[
 const MID={n:'Semak silang dan nilai status',a:'التحقق والحكم',c:'#C9A227',
  text:'Keenam-enam kaedah membentuk satu rantaian siasatan. Mulakan dengan carian digital untuk menjejaki lafaz atau tema, semak teks dalam kitab bercetak untuk mengesahkan konteks, kemudian gunakan kitab musnad, atraf dan \u2018ilal untuk menilai sanad. Alat digital memudahkan penemuan, tetapi kefahaman metodologi ulama dan ilmu rijal tetap menentukan status hadis.'};
 const mv=document.getElementById('mv'),info=document.getElementById('info'),chips=document.getElementById('chips');
-const far=innerWidth<640?1.35:1;mv.cameraOrbit=`20deg 64deg ${0.78*far}m`;
+const far=innerWidth<640?1.35:1;mv.cameraOrbit=`20deg 64deg ${0.85*far}m`;
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 chips.innerHTML=K.map((k,i)=>`<button class="chip" data-k="${i}" style="--c:${k.c}"><b>${i+1}</b> ${esc(k.chip)}</button>`).join('');
-function show(i){
+const card=document.getElementById('card');
+function show(i,fromUser){
   document.querySelectorAll('.chip,.hs').forEach(b=>b.classList.toggle('on',+b.dataset.k===i));
   if(i===6){
     info.style.setProperty('--c',MID.c);
     info.innerHTML=`<div class="ttl"><h2>${esc(MID.n)}</h2><span class="ar">${esc(MID.a)}</span></div><p style="max-width:70ch;margin:6px 0 0">${esc(MID.text)}</p>`;
-    mv.cameraOrbit=`20deg 32deg ${0.8*far}m`;return;
+    if(fromUser){card.style.setProperty('--c',MID.c);card.innerHTML=`<button class="x" aria-label="Tutup">×</button><h3>${esc(MID.n)}</h3><p>Semua kaedah berakhir di sini: semak silang dengan kitab asal, kemudian nilai status hadis.</p><button class="more">Butiran penuh</button>`;card.hidden=false}
+    mv.cameraOrbit=`20deg 32deg ${0.85*far}m`;return;
   }
   const k=K[i];info.style.setProperty('--c',k.c);
   info.innerHTML=`<div class="ttl"><h2>Kaedah ${i+1}: ${esc(k.n)}</h2><span class="ar">${esc(k.a)}</span></div>
   <div class="grid"><div><h3>Klu permulaan</h3><p>${esc(k.klu)}</p></div><div><h3>Mekanisme</h3><p>${esc(k.mek)}</p></div>
   <div><h3>Kitab atau platform utama</h3><ul>${k.kitab.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div></div>
   <div class="pc"><div><h3>Kelebihan</h3><p>${esc(k.plus)}</p></div><div><h3>Kekurangan</h3><p>${esc(k.minus)}</p></div></div>`;
-  mv.cameraOrbit=`${i*60}deg 64deg ${0.6*far}m`;
+  if(fromUser){card.style.setProperty('--c',k.c);card.innerHTML=`<button class="x" aria-label="Tutup">×</button><h3>Kaedah ${i+1}: ${esc(k.n)}</h3><span class="ar">${esc(k.a)}</span><p><b>Klu:</b> ${esc(k.klu)}</p><p><b>Rujukan utama:</b> ${esc(k.kitab.join('; '))}</p><button class="more">Butiran penuh</button>`;card.hidden=false}
+  mv.cameraOrbit=`${i*60}deg 64deg ${0.65*far}m`;
 }
-document.addEventListener('click',e=>{const b=e.target.closest('[data-k]');if(b)show(+b.dataset.k)});
+document.addEventListener('click',e=>{if(e.target.closest('.card .x')){card.hidden=true;return}if(e.target.closest('.card .more')){info.scrollIntoView({behavior:'smooth',block:'start'});return}const b=e.target.closest('[data-k]');if(b)show(+b.dataset.k,true)});
 show(0);
 mv.addEventListener('load',()=>{if(!mv.canActivateAR)document.getElementById('arnote').hidden=false});
 }
