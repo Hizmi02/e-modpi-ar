@@ -58,7 +58,7 @@ model-viewer{width:100%;height:min(58vh,560px);min-height:340px;--poster-color:t
   <model-viewer id="mv" src="model.glb" alt="Model 3D enam pintu kaedah takhrij hadis mengelilingi tiang semakan di tengah"
     camera-controls touch-action="pan-y" interaction-prompt="none" shadow-intensity="1" exposure="1.05"
     camera-orbit="20deg 64deg 0.85m" min-camera-orbit="auto 20deg 0.35m" max-camera-orbit="auto 88deg 1.1m"
-    camera-target="0m 0.09m 0m" field-of-view="32deg" ar ar-modes="webxr scene-viewer quick-look" ar-placement="floor">
+    camera-target="0m 0.09m 0m" field-of-view="32deg" ar ar-modes="webxr scene-viewer quick-look" ar-placement="floor" ios-src="model.usdz">
     <button class="hs" slot="hotspot-1" data-k="0" style="--c:#12708A" data-position="0.0000m 0.1650m 0.1600m" data-normal="0m 0m 1m" aria-label="Kaedah 1: Lafaz">1</button>
     <button class="hs" slot="hotspot-2" data-k="1" style="--c:#2E7D4F" data-position="0.1386m 0.1650m 0.0800m" data-normal="0.866m 0m 0.5m" aria-label="Kaedah 2: Perawi pertama">2</button>
     <button class="hs" slot="hotspot-3" data-k="2" style="--c:#B7791F" data-position="0.1386m 0.1650m -0.0800m" data-normal="0.866m 0m -0.5m" aria-label="Kaedah 3: Tema">3</button>
@@ -70,6 +70,7 @@ model-viewer{width:100%;height:min(58vh,560px);min-height:340px;--poster-color:t
   </model-viewer>
   <p class="hint">Seret untuk memutar · cubit untuk zum · ketik nombor pada pintu</p>
   <div class="card" id="card" hidden></div>
+  <p class="arnote">Dalam mod AR: ketik pintu untuk memaparkan kad butiran di atasnya, dan ketik kad untuk menutupnya.</p>
   <p class="arnote" id="arnote" hidden>Mod AR tersedia apabila laman ini dibuka terus di pelayar telefon daripada alamat web projek. Paparan 3D di sini berfungsi seperti biasa.</p>
 </section>
 
