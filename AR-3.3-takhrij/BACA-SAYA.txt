@@ -1,0 +1,24 @@
+PROTOTAIP AR 3.3: ENAM KAEDAH TAKHRIJ (e-ModPI)
+
+Kandungan folder
+- index.html : laman WebAR (paparan 3D, pilihan klu, panel maklumat, butang AR)
+- model.glb  : model 3D enam pintu takhrij (format glTF binari)
+
+Cara menghoskan (contoh GitHub Pages, percuma)
+1. Cipta repositori GitHub baharu, contohnya e-modpi-ar.
+2. Muat naik folder AR-3.3-takhrij ke dalam repositori.
+3. Settings > Pages > pilih cawangan main > Save.
+4. Alamat laman akan menjadi: https://<nama-akaun>.github.io/e-modpi-ar/AR-3.3-takhrij/
+5. Jana kod QR untuk alamat tersebut dan masukkan ke dalam kotak AR 3.3 dalam modul.
+Pelayan UniSZA juga boleh digunakan, asalkan alamatnya HTTPS dan tetap.
+
+Cara menguji
+- Buka alamat laman di pelayar telefon (Chrome di Android, Safari di iPhone).
+- Tekan "Letak di atas meja (AR)" dan halakan kamera ke permukaan rata.
+- Android menggunakan WebXR atau Scene Viewer; iPhone menggunakan Quick Look.
+- Uji sekurang-kurangnya pada satu telefon Android dan satu iPhone.
+
+Nota
+- Butang AR hanya muncul apabila telefon menyokong AR dan laman dibuka terus di pelayar.
+- Laman ini memuatkan pustaka model-viewer 3.5.0 daripada cdn.jsdelivr.net, jadi telefon perlu disambungkan ke internet.
+- Kandungan berdasarkan bahan Bengkel Takhrij al-Hadith (Wan Khairul Aiman Wan Mokhtar & Muhamad Hafizuddin Ghani, FPKI UniSZA) dan Jadual 3.9 modul e-ModPI.

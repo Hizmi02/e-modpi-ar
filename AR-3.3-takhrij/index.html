@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AR 3.3 Enam kaedah takhrij</title>
+<link rel="icon" href="data:,">
+<meta name="claude:search" content="Prototaip realiti terimbuh (AR) modul e-ModPI yang memaparkan model 3D enam pintu kaedah takhrij hadis di atas pentas hijau dan emas. Pelajar memilih klu yang dimiliki, seperti lafaz matan atau nama Sahabat, lalu kamera bergerak ke pintu yang sepadan dan panel menerangkan kitab rujukan, kelebihan dan kekurangan. Model boleh diputar dan diletakkan di atas meja melalui mod AR telefon.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Source+Sans+3:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f7f3e8,#0d1f19);--ink:light-dark(#14231d,#efe9d8);--green:#0b3b2e;--gold:#c9a227;--soft:light-dark(#ebe3cc,#163328);--line:light-dark(#d8ccab,#2a4a3d)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Source Sans 3",system-ui,sans-serif;overflow-x:clip}
+.ar{font-family:Amiri,"Traditional Arabic",serif;direction:rtl}
+.wrap{max-width:1240px;margin:0 auto;padding:0 16px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{background:var(--green);color:#f3ead2;padding:18px 0 14px}
+header p{margin:0}
+.tag{font-size:14px;color:#e8cd78;font-weight:600}
+h1{font-size:clamp(30px,5vw,46px);line-height:1.05;margin:4px 0 8px;font-weight:800}
+.lead{max-width:62ch;color:#dfe8e2}
+</style>
+<header>
+  <div class="wrap">
+    <p class="tag">e-ModPI · AR 3.3 · Bab 3.3.5</p>
+    <h1>Enam pintu takhrij hadis</h1>
+    <p class="lead">Pilih klu yang anda miliki. Kamera akan bergerak ke pintu kaedah yang sepadan, dan panel di bawah menerangkan kitab rujukan, kelebihan serta kekurangannya.</p>
+  </div>
+</header>
+
+<style>
+.stage{background:radial-gradient(ellipse at 50% 35%,#1d5a46 0%,#0b3b2e 70%);position:relative}
+model-viewer{width:100%;height:min(58vh,560px);min-height:340px;--poster-color:transparent;background:transparent}
+.hs{width:34px;height:34px;border-radius:50%;border:2px solid #f6e7a1;background:var(--c,#0b3b2e);color:#fff;font:800 15px "Source Sans 3",sans-serif;cursor:pointer;box-shadow:0 2px 8px #0008;padding:0}
+.hs.on{outline:4px solid #f6e7a1;animation:pulse 1.4s infinite}
+.hs.mid{width:auto;padding:0 10px;border-radius:17px;background:#c9a227;color:#0b3b2e;font-size:13px}
+.hs:focus-visible{outline:3px solid #fff}
+@keyframes pulse{50%{box-shadow:0 0 0 10px #f6e7a133}}
+.arbtn{position:absolute;right:12px;bottom:12px;background:#c9a227;color:#0b3b2e;border:0;border-radius:24px;padding:10px 16px;font:700 15px "Source Sans 3",sans-serif;cursor:pointer;min-height:44px}
+.arnote{margin:0;padding:8px 16px 12px;color:#e9e2c8;font-size:13px}
+.hint{position:absolute;left:12px;top:10px;color:#e9e2c8;font-size:13px}
+</style>
+<section class="stage" aria-label="Model 3D enam kaedah takhrij">
+  <model-viewer id="mv" src="model.glb" alt="Model 3D enam pintu kaedah takhrij hadis mengelilingi tiang semakan di tengah"
+    camera-controls touch-action="pan-y" interaction-prompt="none" shadow-intensity="1" exposure="1.05"
+    camera-orbit="20deg 64deg 0.78m" min-camera-orbit="auto 20deg 0.35m" max-camera-orbit="auto 88deg 1.1m"
+    camera-target="0m 0.07m 0m" field-of-view="32deg" ar ar-modes="webxr scene-viewer quick-look" ar-placement="floor">
+    <button class="hs" slot="hotspot-1" data-k="0" style="--c:#12708A" data-position="0.0000m 0.1270m 0.1550m" data-normal="0m 0m 1m" aria-label="Kaedah 1: Lafaz">1</button>
+    <button class="hs" slot="hotspot-2" data-k="1" style="--c:#2E7D4F" data-position="0.1342m 0.1270m 0.0775m" data-normal="0.866m 0m 0.5m" aria-label="Kaedah 2: Perawi pertama">2</button>
+    <button class="hs" slot="hotspot-3" data-k="2" style="--c:#B7791F" data-position="0.1342m 0.1270m -0.0775m" data-normal="0.866m 0m -0.5m" aria-label="Kaedah 3: Tema">3</button>
+    <button class="hs" slot="hotspot-4" data-k="3" style="--c:#A63D40" data-position="0.0000m 0.1270m -0.1550m" data-normal="0m 0m -1m" aria-label="Kaedah 4: Status hadis">4</button>
+    <button class="hs" slot="hotspot-5" data-k="4" style="--c:#3B4C8C" data-position="-0.1342m 0.1270m -0.0775m" data-normal="-0.866m 0m -0.5m" aria-label="Kaedah 5: Ciri khusus">5</button>
+    <button class="hs" slot="hotspot-6" data-k="5" style="--c:#4A5568" data-position="-0.1342m 0.1270m 0.0775m" data-normal="-0.866m 0m 0.5m" aria-label="Kaedah 6: Digital">6</button>
+    <button class="hs mid" slot="hotspot-0" data-k="6" data-position="0m 0.19m 0m" data-normal="0m 1m 0m" aria-label="Semak silang dan nilai status">Semak silang</button>
+    <button class="arbtn" slot="ar-button">Letak di atas meja (AR)</button>
+  </model-viewer>
+  <p class="hint">Seret untuk memutar · cubit untuk zum · ketik nombor pada pintu</p>
+  <p class="arnote" id="arnote" hidden>Mod AR tersedia apabila laman ini dibuka terus di pelayar telefon daripada alamat web projek. Paparan 3D di sini berfungsi seperti biasa.</p>
+</section>
+
+<style>
+.klu{padding-block:18px 6px}
+.klu h2,.info h2,.mid h2{font-size:22px;margin:0 0 10px;line-height:1.2}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1.5px solid var(--line);background:var(--soft);color:var(--ink);border-radius:22px;padding:9px 14px;font:600 15px "Source Sans 3",sans-serif;cursor:pointer;min-height:44px;text-align:start}
+.chip b{color:var(--c)}
+.chip.on{background:var(--c);border-color:var(--c);color:#fff}
+.chip.on b{color:#f6e7a1}
+.chip:focus-visible{outline:3px solid var(--gold)}
+</style>
+<section class="klu wrap" aria-label="Pilih klu">
+  <h2>Apakah klu yang anda miliki?</h2>
+  <div class="chips" id="chips"></div>
+</section>
+
+<style>
+.info{margin:14px auto 0;padding:18px 16px 20px;border-top:6px solid var(--c,#c9a227);background:var(--soft);max-width:1240px}
+.ttl{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 16px;align-items:baseline}
+.ttl .ar{font-size:26px;color:var(--c)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:14px 22px;margin-top:10px}
+.grid h3{font-size:15px;margin:0 0 2px;color:var(--c)}
+.grid p,.grid ul{margin:0}
+.grid ul{padding-inline-start:18px}
+.pc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;margin-top:14px}
+.pc div{background:var(--bg);padding:10px 12px;border-radius:6px}
+.pc h3{margin:0 0 2px;font-size:15px}
+@media(max-width:560px){.pc{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="info" id="info" aria-live="polite"></section>
+
+<style>
+.mid{padding-block:22px 8px}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:10px;counter-reset:s;margin:0;padding:0;list-style:none}
+.steps li{background:var(--green);color:#f3ead2;padding:12px 14px;border-radius:6px;counter-increment:s}
+.steps li::before{content:counter(s);display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:#c9a227;color:#0b3b2e;font-weight:800;margin-inline-end:8px}
+footer{font-size:13px;opacity:.8;padding:18px 0 28px}
+</style>
+<section class="mid wrap" aria-label="Langkah takhrij">
+  <h2>Tiga langkah takhrij</h2>
+  <ol class="steps">
+    <li>Mengekstrak teks dan rantaian perawi.</li>
+    <li>Menjejaki sumber asal dalam kitab induk.</li>
+    <li>Menilai darjat dan status hadis.</li>
+  </ol>
+</section>
+<footer class="wrap">Kandungan berdasarkan bahan Bengkel Takhrij al-Hadith oleh Wan Khairul Aiman Wan Mokhtar dan Muhamad Hafizuddin Ghani, Pusat Pengajian al-Quran dan as-Sunnah, FPKI UniSZA, serta Jadual 3.9 modul e-ModPI. Prototaip untuk semakan pasukan projek.</footer>
+
+<script type="module" src="https://cdn.jsdelivr.net/npm/@google/model-viewer@3.5.0/dist/model-viewer.min.js"></script>
+<script>
+{
+const K=[
+ {n:'Lafaz atau perkataan matan',a:'أوائل ألفاظ الحديث',c:'#12708A',chip:'Saya tahu sebahagian lafaz hadis',
+  klu:'Anda mengetahui sebahagian matan (teks) hadis.',mek:'Cari lokasi hadis menggunakan indeks berdasarkan akar kata. Contohnya, hadis \u2067إنما الأعمال بالنيات\u2069 dicari melalui akar \u2067عمل\u2069.',
+  kitab:['al-Muʿjam al-Mufahras li Alfāẓ al-Ḥadīth al-Nabawī (A.J. Wensinck)'],plus:'Paling cepat; sesuai untuk hadis masyhur; menjadi asas perisian moden.',minus:'Gagal jika lafaz tersilap lapor atau tersalah eja.'},
+ {n:'Perawi pertama (Sahabat)',a:'الراوي الأعلى',c:'#2E7D4F',chip:'Saya tahu nama Sahabat perawi',
+  klu:'Anda mengetahui nama Sahabat RA yang meriwayatkan hadis tersebut.',mek:'Buka bahagian himpunan riwayat Sahabat tersebut dalam kitab musnad, contohnya bab riwayat Abū Hurayrah.',
+  kitab:['Musnad Aḥmad','Musnad Abī Yaʿlā','Musnad al-Bazzār','Musnad al-Dārimī'],plus:'Memudahkan kajian rantaian sanad secara berpusat.',minus:'Tidak boleh digunakan jika nama Sahabat tidak diketahui.'},
+ {n:'Tema atau topik',a:'موضوع الحديث',c:'#B7791F',chip:'Saya tahu isu atau bab hadis',
+  klu:'Anda tahu isi kandungan hadis, contohnya solat, zakat atau puasa, tetapi tidak tahu lafaz tepat atau perawinya.',mek:'Rujuk kitab yang disusun mengikut bab fiqh (abwab). Contohnya, isu wakaf dicari dalam Kitab al-Waqf atau Kitab al-Wasaya.',
+  kitab:['Kutub al-Sittah (al-Bukhārī, Muslim, Abū Dāwūd, al-Tirmidhī dan lain-lain)','Bulūgh al-Marām','Riyāḍ al-Ṣāliḥīn'],plus:'Mesra pelajar; sesuai untuk kajian tematik (mawdu\u2019i) dan hukum.',minus:'Hadis yang sama mungkin terletak di bawah bab yang tidak dijangka.'},
+ {n:'Status hadis',a:'نوع الحديث',c:'#A63D40',chip:'Saya tahu kategori atau hukum hadis',
+  klu:'Anda sudah mengetahui kategori atau hukum hadis tersebut.',mek:'Rujuk himpunan khusus mengikut kategori hadis.',
+  kitab:['Hadis qudsi: al-Ittiḥāfāt al-Saniyyah','Hadis mutawatir: al-Azhār al-Mutanāthirah (al-Suyūṭī)','Hadis palsu: al-Mawḍūʿāt (Ibn al-Jawzī) dan al-Laʾālī al-Maṣnūʿah (al-Suyūṭī)'],plus:'Kritikal dan efisien untuk kajian status pemalsuan atau keabsahan.',minus:'Terhad kepada hadis yang statusnya sudah masyhur.'},
+ {n:'Ciri khusus sanad atau matan',a:'صفات السند أو المتن',c:'#3B4C8C',chip:'Saya tahu sifat teknikal sanad',
+  klu:'Anda tahu sifat teknikal ilmu mustalah pada rantaian perawi atau teks.',mek:'Kenal pasti \u2018illah (kecacatan) atau sifat unik rantaian, contohnya mursal, mu\u2019allaq atau musalsal.',
+  kitab:['Tuḥfat al-Ashrāf (al-Mizzī)','al-Marāsīl (Abū Dāwūd)','al-ʿIlal (al-Dāraquṭnī dan Ibn Abī Ḥātim)'],plus:'Kaedah paling mendalam untuk membongkar kecacatan sanad yang tersembunyi.',minus:'Memerlukan penguasaan ilmu mustalah dan rijal.'},
+ {n:'Digital',a:'التخريج الإلكتروني',c:'#4A5568',chip:'Saya mahu carian pantas menyeluruh',
+  klu:'Apa-apa klu: lafaz, nama perawi atau tema.',mek:'Enjin carian menyemak pangkalan data ribuan kitab dalam beberapa saat dan memaparkan sumber, sanad, nombor hadis dan penilaian.',
+  kitab:['Maktabah Syamilah','Jawāmiʿ al-Kalim','al-Maktabah al-Waqfiyyah','al-Durar al-Saniyyah (dorar.net)','Sunnah.com (Arab-Inggeris)'],plus:'Pantas dan luas.',minus:'Risiko ralat pendigitalan; wajib disemak silang dengan kitab asal.'},
+];
+const MID={n:'Semak silang dan nilai status',a:'التحقق والحكم',c:'#C9A227',
+ text:'Keenam-enam kaedah membentuk satu rantaian siasatan. Mulakan dengan carian digital untuk menjejaki lafaz atau tema, semak teks dalam kitab bercetak untuk mengesahkan konteks, kemudian gunakan kitab musnad, atraf dan \u2018ilal untuk menilai sanad. Alat digital memudahkan penemuan, tetapi kefahaman metodologi ulama dan ilmu rijal tetap menentukan status hadis.'};
+const mv=document.getElementById('mv'),info=document.getElementById('info'),chips=document.getElementById('chips');
+const far=innerWidth<640?1.35:1;mv.cameraOrbit=`20deg 64deg ${0.78*far}m`;
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+chips.innerHTML=K.map((k,i)=>`<button class="chip" data-k="${i}" style="--c:${k.c}"><b>${i+1}</b> ${esc(k.chip)}</button>`).join('');
+function show(i){
+  document.querySelectorAll('.chip,.hs').forEach(b=>b.classList.toggle('on',+b.dataset.k===i));
+  if(i===6){
+    info.style.setProperty('--c',MID.c);
+    info.innerHTML=`<div class="ttl"><h2>${esc(MID.n)}</h2><span class="ar">${esc(MID.a)}</span></div><p style="max-width:70ch;margin:6px 0 0">${esc(MID.text)}</p>`;
+    mv.cameraOrbit=`20deg 32deg ${0.8*far}m`;return;
+  }
+  const k=K[i];info.style.setProperty('--c',k.c);
+  info.innerHTML=`<div class="ttl"><h2>Kaedah ${i+1}: ${esc(k.n)}</h2><span class="ar">${esc(k.a)}</span></div>
+  <div class="grid"><div><h3>Klu permulaan</h3><p>${esc(k.klu)}</p></div><div><h3>Mekanisme</h3><p>${esc(k.mek)}</p></div>
+  <div><h3>Kitab atau platform utama</h3><ul>${k.kitab.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div></div>
+  <div class="pc"><div><h3>Kelebihan</h3><p>${esc(k.plus)}</p></div><div><h3>Kekurangan</h3><p>${esc(k.minus)}</p></div></div>`;
+  mv.cameraOrbit=`${i*60}deg 64deg ${0.6*far}m`;
+}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-k]');if(b)show(+b.dataset.k)});
+show(0);
+mv.addEventListener('load',()=>{if(!mv.canActivateAR)document.getElementById('arnote').hidden=false});
+}
+</script>
+</body>
+</html>
