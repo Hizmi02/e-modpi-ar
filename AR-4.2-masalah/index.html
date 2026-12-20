@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AR 4.2 Kerangka Ideal–Realiti–Akibat</title>
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Source+Sans+3:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f7f3e8,#0d1f19);--ink:light-dark(#14231d,#efe9d8);--green:#0b3b2e;--gold:#c9a227;--soft:light-dark(#ebe3cc,#163328);--line:light-dark(#d8ccab,#2a4a3d)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Source Sans 3",system-ui,sans-serif;overflow-x:clip}
+.ar{font-family:Amiri,"Traditional Arabic",serif;direction:rtl}
+.wrap{max-width:1240px;margin:0 auto;padding:0 16px}
+header{background:var(--green);color:#f3ead2;padding:18px 0 14px}
+header p{margin:0}
+.back{color:#e8cd78;font-size:14px;text-decoration:none}
+.tag{font-size:14px;color:#e8cd78;font-weight:600}
+h1{font-size:clamp(28px,5vw,44px);line-height:1.08;margin:4px 0 8px;font-weight:800}
+.lead{max-width:64ch;color:#dfe8e2}
+.stage{background:radial-gradient(ellipse at 50% 35%,#1d5a46 0%,#0b3b2e 70%);position:relative}
+model-viewer{width:100%;height:min(58vh,560px);min-height:340px;--poster-color:transparent;background:transparent}
+.hs{width:34px;height:34px;border-radius:50%;border:2px solid #f6e7a1;background:var(--c,#0b3b2e);color:#fff;font:800 15px "Source Sans 3",sans-serif;cursor:pointer;box-shadow:0 2px 8px #0008;padding:0}
+.hs.mid{width:auto;padding:0 12px;border-radius:17px;font-size:13px}
+.hs.on{outline:4px solid #f6e7a1;animation:pulse 1.4s infinite}
+.hs.rel{outline:3px dashed #f6e7a1}
+.hs:focus-visible{outline:3px solid #fff}
+@keyframes pulse{50%{box-shadow:0 0 0 10px #f6e7a133}}
+.arbtn{position:absolute;right:12px;bottom:12px;background:#c9a227;color:#0b3b2e;border:0;border-radius:24px;padding:10px 16px;font:700 15px "Source Sans 3",sans-serif;cursor:pointer;min-height:44px}
+.hint{position:absolute;left:12px;top:10px;color:#e9e2c8;font-size:13px;margin:0}
+.arnote{margin:0;padding:8px 16px 12px;color:#e9e2c8;font-size:13px}
+.card{position:absolute;left:12px;bottom:12px;width:min(380px,calc(100% - 24px));max-height:calc(100% - 60px);overflow:auto;background:#f7f3e8;color:#14231d;border-top:6px solid var(--c,#c9a227);border-radius:8px;padding:12px 14px;box-shadow:0 6px 24px #0007;z-index:5}
+.card h3{margin:0 34px 2px 0;font-size:18px;line-height:1.2}
+.card p{margin:6px 0 0;font-size:15px;line-height:1.4}
+.card .x{position:absolute;right:6px;top:6px;width:36px;height:36px;border:0;background:transparent;font-size:24px;line-height:1;cursor:pointer;color:#14231d}
+.card .more{margin-top:8px;border:0;background:var(--c);color:#fff;border-radius:18px;padding:8px 14px;font:700 14px "Source Sans 3",sans-serif;cursor:pointer;min-height:40px}
+.pick{padding-block:18px 6px}
+.pick h2,.info h2,.quiz h2,.extra h2{font-size:22px;margin:0 0 10px;line-height:1.2}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1.5px solid var(--line);background:var(--soft);color:var(--ink);border-radius:22px;padding:9px 14px;font:600 15px "Source Sans 3",sans-serif;cursor:pointer;min-height:44px;text-align:start}
+.chip b{color:var(--c)}
+.chip.on{background:var(--c);border-color:var(--c);color:#fff}
+.chip.on b{color:#f6e7a1}
+.chip:focus-visible{outline:3px solid var(--gold)}
+.info{margin:14px auto 0;padding:18px 16px 20px;border-top:6px solid var(--c,#c9a227);background:var(--soft);max-width:1240px}
+.ttl{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 16px;align-items:baseline}
+.ttl .ar{font-size:26px;color:var(--c)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:14px 22px;margin-top:10px}
+.grid h3{font-size:15px;margin:0 0 2px;color:var(--c);text-transform:uppercase;letter-spacing:.02em}
+.grid p,.grid ul{margin:0 0 4px}
+.grid ul{padding-inline-start:18px}
+.extra{padding-block:22px 4px}
+.extra .box{background:var(--soft);border-radius:8px;padding:14px 16px}
+.extra p{margin:0 0 8px}
+.quiz{padding-block:22px 4px}
+.quiz ol{padding-inline-start:20px;margin:0}
+.quiz li{margin:0 0 14px}
+.opts{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.opt{border:1.5px solid var(--line);background:var(--bg);color:var(--ink);border-radius:18px;padding:6px 12px;font:600 14px "Source Sans 3",sans-serif;cursor:pointer;min-height:40px}
+.opt.ok{background:#2e7d4f;border-color:#2e7d4f;color:#fff}
+.opt.no{background:#a63d40;border-color:#a63d40;color:#fff}
+.fb{font-size:14px;margin-top:4px}
+.qs{font-weight:700}
+footer{font-size:13px;opacity:.8;padding:18px 0 28px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <a class="back" href="../">‹ Semua AR e-ModPI</a>
+  <p class="tag">e-ModPI · AR 4.2 · Bab 4.6</p>
+  <h1>Kerangka Ideal–Realiti–Akibat</h1>
+  <p class="lead">Tiga lapisan pernyataan masalah. Ketik setiap lapisan untuk melihat maksud dan contohnya, kemudian uji kefahaman dengan latihan di bawah.</p>
+</div></header>
+<section class="stage" aria-label="Model 3D">
+  <model-viewer id="mv" src="model.glb" ios-src="model.usdz" alt="Tiga lapisan bertingkat: Ideal, Realiti, dan Akibat serta jurang"
+    camera-controls touch-action="pan-y" interaction-prompt="none" shadow-intensity="1" exposure="1.05"
+    camera-orbit="0deg 70deg 0.978m" min-camera-orbit="auto 15deg 0.34m" max-camera-orbit="auto 88deg 1.47m"
+    camera-target="-0.03m 0.114m 0m" field-of-view="32deg" ar ar-modes="webxr scene-viewer quick-look" ar-placement="floor">
+    <button class="hs" slot="hotspot-0" data-k="0" style="--c:#2E7D4F" data-position="-0.2354m 0.1790m 0.0740m" data-normal="0.000m 0.000m 1.000m" aria-label="1: Ideal">1</button><button class="hs" slot="hotspot-1" data-k="1" style="--c:#B7791F" data-position="-0.2354m 0.1070m 0.0740m" data-normal="0.000m 0.000m 1.000m" aria-label="2: Realiti">2</button><button class="hs" slot="hotspot-2" data-k="2" style="--c:#A63D40" data-position="-0.2354m 0.0350m 0.0740m" data-normal="0.000m 0.000m 1.000m" aria-label="3: Akibat dan jurang">3</button>
+    <button class="arbtn" slot="ar-button">Letak di atas meja (AR)</button>
+  </model-viewer>
+  <p class="hint">Seret untuk memutar · cubit untuk zum · ketik nombor</p>
+  <div class="card" id="card" hidden></div>
+  <p class="arnote">Dalam mod AR: ketik bahagian model untuk memaparkan kad butiran, dan ketik kad untuk menutupnya.</p>
+  <p class="arnote" id="arnote" hidden>Mod AR tersedia apabila laman ini dibuka terus di pelayar telefon. Paparan 3D di sini berfungsi seperti biasa.</p>
+</section>
+<section class="pick wrap" aria-label="Pilih lapisan"><h2>Pilih lapisan</h2><div class="chips" id="chips"></div></section>
+<section class="info" id="info" aria-live="polite"></section>
+
+<section class="quiz wrap" aria-label="Latihan"><h2>Latihan: letakkan pernyataan pada lapisan yang betul</h2><ol id="qz"></ol><p id="qs" class="qs"></p></section>
+<footer class="wrap">Kandungan berdasarkan modul e-ModPI QSW20902 Asas Penulisan Ilmiah al-Quran dan al-Sunnah (Projek SoTL RK112, UniSZA). Contoh bertanda ilustrasi ialah contoh latihan, bukan data kajian sebenar. Prototaip untuk semakan pasukan projek.</footer>
+<script type="module" src="https://cdn.jsdelivr.net/npm/@google/model-viewer@3.5.0/dist/model-viewer.min.js"></script>
+<script>
+{
+const K=[{"no": "1", "label": "Ideal", "c": "#2E7D4F", "ar": "", "html": "<div><h3>Maksud</h3><p>Keadaan yang sepatutnya, berdasarkan nas, dasar, standard atau matlamat institusi.</p></div><div><h3>Contoh</h3><p>Khutbah Jumaat sepatutnya menyampaikan mesej yang bersandarkan nas yang sahih kerana ia didengar oleh jemaah setiap minggu.</p></div>", "rel": [], "v": [10, 70, 0.75], "mid": false}, {"no": "2", "label": "Realiti", "c": "#B7791F", "ar": "", "html": "<div><h3>Maksud</h3><p>Keadaan sebenar yang menyimpang daripada ideal, disokong oleh data, laporan atau kajian lepas.</p></div><div><h3>Contoh</h3><p>Namun, beberapa kajian dan teguran pihak berautoriti menunjukkan bahawa hadis daif dan hadis yang tidak diketahui sumbernya masih ditemui dalam teks khutbah (rujukan).</p></div>", "rel": [], "v": [10, 70, 0.75], "mid": false}, {"no": "3", "label": "Akibat dan jurang", "c": "#A63D40", "ar": "", "html": "<div><h3>Maksud</h3><p>Kesan jika masalah dibiarkan, dan apa yang belum dijawab oleh kajian lepas.</p></div><div><h3>Contoh akibat</h3><p>Jika keadaan ini berterusan, jemaah berisiko menerima maklumat agama yang tidak tepat.</p></div><div><h3>Contoh jurang</h3><p>Analisis takhrij yang sistematik terhadap hadis dalam teks khutbah di peringkat negeri masih terhad.</p></div>", "rel": [], "v": [10, 70, 0.75], "mid": false}],Q=[{"t": "Khutbah Jumaat sepatutnya menyampaikan mesej yang bersandarkan nas yang sahih.", "a": 0}, {"t": "Hadis daif dan hadis yang tidak diketahui sumbernya masih ditemui dalam teks khutbah (rujukan).", "a": 1}, {"t": "Jemaah berisiko menerima maklumat agama yang tidak tepat.", "a": 2}, {"t": "Kajian lepas lebih banyak meneliti aspek bahasa dan penyampaian khutbah; analisis takhrij yang sistematik masih terhad.", "a": 2}, {"t": "Tafsir yang diajar kepada masyarakat sepatutnya bebas daripada riwayat Isra’iliyyat yang bercanggah dengan akidah. (ilustrasi)", "a": 0}, {"t": "Tinjauan awal mendapati riwayat Isra’iliyyat masih dimuatkan tanpa ulasan dalam sebahagian bahan kuliah tafsir (rujukan). (ilustrasi)", "a": 1}],CAM=[0, 70, 0.978];
+const mv=document.getElementById('mv'),info=document.getElementById('info'),chips=document.getElementById('chips'),card=document.getElementById('card');
+const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const far=innerWidth<640?1.35:1;mv.cameraOrbit=`${CAM[0]}deg ${CAM[1]}deg ${CAM[2]*far}m`;
+K.forEach((k,i)=>{const b=document.createElement('button');b.className='chip';b.style.setProperty('--c',k.c);b.dataset.k=i;b.innerHTML=`<b>${esc(k.no)}</b> ${esc(k.label)}`;b.onclick=()=>show(i,true);chips.append(b)});
+function show(i,move){const k=K[i];
+  document.querySelectorAll('.chip').forEach(c=>c.classList.toggle('on',+c.dataset.k===i));
+  document.querySelectorAll('.hs').forEach(h=>{const j=+h.dataset.k;h.classList.toggle('on',j===i);h.classList.toggle('rel',k.rel.includes(j))});
+  info.style.setProperty('--c',k.c);
+  info.innerHTML=`<div class="ttl"><h2>${esc(k.no)} · ${esc(k.label)}</h2>${k.ar?`<span class="ar">${esc(k.ar)}</span>`:''}</div>`+
+    (k.rel.length?`<p>Berkait dengan: <b>${k.rel.map(j=>esc(K[j].label)).join(', ')}</b></p>`:'')+`<div class="grid">${k.html}</div>`;
+  card.style.setProperty('--c',k.c);
+  card.innerHTML=`<button class="x" aria-label="Tutup kad">×</button><h3>${esc(k.no)} · ${esc(k.label)}</h3>${k.html.replace(/<h3>/g,'<p><b>').replace(/<\/h3>/g,'</b></p>')}<button class="more">Butiran penuh di bawah</button>`;
+  card.hidden=false;card.querySelector('.x').onclick=()=>{card.hidden=true};
+  card.querySelector('.more').onclick=()=>info.scrollIntoView({behavior:'smooth'});
+  if(move)mv.cameraOrbit=`${k.v[0]}deg ${k.v[1]}deg ${k.v[2]*far}m`;}
+document.querySelectorAll('.hs').forEach(h=>h.addEventListener('click',()=>show(+h.dataset.k,false)));
+show(0,false);card.hidden=true;
+mv.addEventListener('load',()=>{if(!mv.canActivateAR)document.getElementById('arnote').hidden=false});
+const qz=document.getElementById('qz');
+if(qz){let done=0,right=0;const qs=document.getElementById('qs');
+  Q.forEach((q,n)=>{const li=document.createElement('li');li.innerHTML=`<div>${esc(q.t)}</div><div class="opts"></div><div class="fb" aria-live="polite"></div>`;
+    const o=li.querySelector('.opts'),fb=li.querySelector('.fb');let tried=false;
+    K.forEach((k,i)=>{if(k.mid)return;const b=document.createElement('button');b.className='opt';b.textContent=k.label;
+      b.onclick=()=>{if(o.dataset.done)return;const ok=i===q.a;b.classList.add(ok?'ok':'no');
+        if(ok){o.dataset.done=1;done++;if(!tried)right++;fb.textContent=q.why||'Betul.';qs.textContent=`Markah: ${right} daripada ${Q.length} betul pada cubaan pertama.`}
+        else{tried=true;fb.textContent='Belum tepat. Cuba lagi.'}};o.append(b)});
+    qz.append(li)})}
+}
+</script>
+</body>
+</html>

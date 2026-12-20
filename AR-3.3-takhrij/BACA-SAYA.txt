@@ -2,7 +2,8 @@ PROTOTAIP AR 3.3: ENAM KAEDAH TAKHRIJ (e-ModPI)
 
 Kandungan folder
 - index.html : laman WebAR (paparan 3D, pilihan klu, panel maklumat, butang AR)
-- model.glb  : model 3D enam pintu takhrij (format glTF binari)
+- model.glb  : model 3D untuk paparan web dan AR Android (format glTF binari)
+- model.usdz : model 3D untuk AR iPhone (Quick Look), dengan tingkah laku ketik pintu untuk memaparkan kad butiran
 
 Cara menghoskan (contoh GitHub Pages, percuma)
 1. Cipta repositori GitHub baharu, contohnya e-modpi-ar.
@@ -19,6 +20,7 @@ Cara menguji
 - Uji sekurang-kurangnya pada satu telefon Android dan satu iPhone.
 
 Nota
+- Ketiga-tiga fail mesti berada dalam folder yang sama.
 - Butang AR hanya muncul apabila telefon menyokong AR dan laman dibuka terus di pelayar.
 - Laman ini memuatkan pustaka model-viewer 3.5.0 daripada cdn.jsdelivr.net, jadi telefon perlu disambungkan ke internet.
 - Kandungan berdasarkan bahan Bengkel Takhrij al-Hadith (Wan Khairul Aiman Wan Mokhtar & Muhamad Hafizuddin Ghani, FPKI UniSZA) dan Jadual 3.9 modul e-ModPI.
