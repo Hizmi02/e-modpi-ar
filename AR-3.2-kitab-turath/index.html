@@ -61,6 +61,12 @@ model-viewer{width:100%;height:min(58vh,560px);min-height:340px;--poster-color:t
 .opt.ok{background:#2e7d4f;border-color:#2e7d4f;color:#fff}
 .opt.no{background:#a63d40;border-color:#a63d40;color:#fff}
 .fb{font-size:14px;margin-top:4px}
+.qbtn{display:none;position:absolute;right:12px;top:12px;z-index:6;background:#c9a227;color:#0b3b2e;border:0;border-radius:24px;padding:10px 18px;font:800 16px "Source Sans 3",sans-serif;min-height:48px;box-shadow:0 4px 14px #0007}
+model-viewer[ar-status="session-started"] .qbtn,model-viewer[ar-status="object-placed"] .qbtn{display:block}
+.arq{position:absolute;left:10px;right:10px;bottom:10px;z-index:7;background:#f7f3e8;color:#14231d;border-top:6px solid #c9a227;border-radius:10px;padding:12px 14px;box-shadow:0 6px 24px #0008;max-height:70%;overflow:auto}
+.arq h3{margin:0 40px 6px 0;font-size:15px;color:#9a7b14}.arq p{margin:0 0 8px;font-size:17px;line-height:1.35}
+.arq .opts .opt{background:#fff;color:#14231d;font-size:15px;min-height:44px}.arq .opts .opt.ok{background:#2e7d4f;border-color:#2e7d4f;color:#fff}.arq .opts .opt.no{background:#a63d40;border-color:#a63d40;color:#fff}
+.arq .x{position:absolute;right:6px;top:6px;width:40px;height:40px;border:0;background:transparent;font-size:26px;cursor:pointer}
 .qs{font-weight:700}
 footer{font-size:13px;opacity:.8;padding:18px 0 28px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
@@ -88,10 +94,11 @@ footer{font-size:13px;opacity:.8;padding:18px 0 28px}
     camera-orbit="-10deg 72deg 0.95m" min-camera-orbit="auto 15deg 0.33m" max-camera-orbit="auto 88deg 1.42m"
     camera-target="0.03m 0.13m 0m" field-of-view="32deg" ar ar-modes="webxr scene-viewer quick-look" ar-placement="floor">
     <button class="hs" slot="hotspot-0" data-k="0" style="--c:#2E7D4F" data-position="-0.2000m 0.2661m -0.0018m" data-normal="-0.300m 0.000m 0.950m" aria-label="1: Judul kitab">1</button><button class="hs" slot="hotspot-1" data-k="1" style="--c:#A63D40" data-position="-0.2000m 0.2231m 0.0078m" data-normal="-0.300m 0.000m 0.950m" aria-label="2: Pengarang">2</button><button class="hs" slot="hotspot-2" data-k="2" style="--c:#3B4C8C" data-position="-0.2000m 0.1775m 0.0180m" data-normal="-0.300m 0.000m 0.950m" aria-label="3: Pentahqiq">3</button><button class="hs" slot="hotspot-3" data-k="3" style="--c:#12708A" data-position="-0.2000m 0.1292m 0.0288m" data-normal="-0.300m 0.000m 0.950m" aria-label="4: Cetakan dan tahun">4</button><button class="hs" slot="hotspot-4" data-k="4" style="--c:#B7791F" data-position="-0.2000m 0.0863m 0.0384m" data-normal="-0.300m 0.000m 0.950m" aria-label="5: Penerbit dan tempat">5</button><button class="hs" slot="hotspot-5" data-k="5" style="--c:#4A5568" data-position="0.1665m 0.1909m 0.0136m" data-normal="-0.247m 0.000m 0.969m" aria-label="6: Entri senarai rujukan">6</button>
+    <div class="card" id="card" hidden></div>
+    
     <button class="arbtn" slot="ar-button">Letak di atas meja (AR)</button>
   </model-viewer>
   <p class="hint">Seret untuk memutar · cubit untuk zum · ketik nombor</p>
-  <div class="card" id="card" hidden></div>
   <p class="arnote">Dalam mod AR: ketik bahagian model untuk memaparkan kad butiran, dan ketik kad untuk menutupnya.</p>
   <p class="arnote" id="arnote" hidden>Mod AR tersedia apabila laman ini dibuka terus di pelayar telefon. Paparan 3D di sini berfungsi seperti biasa.</p>
 </section>
@@ -122,6 +129,15 @@ function show(i,move){const k=K[i];
 document.querySelectorAll('.hs').forEach(h=>h.addEventListener('click',()=>show(+h.dataset.k,false)));
 show(0,false);card.hidden=true;
 mv.addEventListener('load',()=>{if(!mv.canActivateAR)document.getElementById('arnote').hidden=false});
+const qb=document.getElementById('qbtn'),aq=document.getElementById('arq');
+if(qb){let i=0;
+  function ask(){if(i>=Q.length){aq.innerHTML='<button class="x" aria-label="Tutup">×</button><h3>Latihan</h3><p><b>Latihan selesai.</b> Tahniah!</p>';aq.querySelector('.x').onclick=()=>{aq.hidden=true};return}
+    const q=Q[i];aq.innerHTML=`<button class="x" aria-label="Tutup">×</button><h3>Latihan ${i+1} / ${Q.length}</h3><p>${esc(q.t)}</p><div class="opts"></div><div class="fb" aria-live="polite"></div>`;
+    aq.querySelector('.x').onclick=()=>{aq.hidden=true};const o=aq.querySelector('.opts'),fb=aq.querySelector('.fb');
+    K.forEach((k,j)=>{if(k.mid)return;const b=document.createElement('button');b.className='opt';b.textContent=k.label;
+      b.onclick=()=>{if(j===q.a){b.classList.add('ok');fb.textContent=q.why||'Betul!';o.querySelectorAll('button').forEach(x=>x.disabled=true);setTimeout(()=>{i++;ask()},1100)}
+        else{b.classList.add('no');fb.textContent='Belum tepat. Cuba lagi.'}};o.append(b)})}
+  qb.onclick=()=>{card.hidden=true;aq.hidden=false;if(i>=Q.length)i=0;ask()};}
 const qz=document.getElementById('qz');
 if(qz){let done=0,right=0;const qs=document.getElementById('qs');
   Q.forEach((q,n)=>{const li=document.createElement('li');li.innerHTML=`<div>${esc(q.t)}</div><div class="opts"></div><div class="fb" aria-live="polite"></div>`;
@@ -147,7 +163,8 @@ const tag=(document.querySelector('.tag')||{}).textContent||'',h1=(document.quer
 document.getElementById('arsk').textContent=tag.replace(/^e-ModPI\s*·\s*/,'');document.getElementById('arsh').textContent=h1;
 function launch(){
   if(ios){const a=document.createElement('a');a.rel='ar';a.href='model.usdz';a.append(document.createElement('img'));document.body.append(a);a.click();a.remove();}
-  else if(android){const glb=new URL('model.glb',location.href).href,fb=location.href.split('#')[0].split('?')[0]+'?web';
+  else if(android){const mv=document.querySelector('model-viewer');if(mv&&mv.canActivateAR){sp.hidden=true;mv.activateAR();return}
+    const glb=new URL('model.glb',location.href).href,fb=location.href.split('#')[0].split('?')[0]+'?web';
     location.href='intent://arvr.google.com/scene-viewer/1.0?file='+encodeURIComponent(glb)+'&mode=ar_preferred&title='+encodeURIComponent(h1)+
       '#Intent;scheme=https;package=com.google.android.googlequicksearchbox;action=android.intent.action.VIEW;S.browser_fallback_url='+encodeURIComponent(fb)+';end;';}
   else{const mv=document.querySelector('model-viewer');if(mv&&mv.canActivateAR)mv.activateAR();}

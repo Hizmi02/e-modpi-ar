@@ -17,6 +17,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Source Sans 
 .wrap{max-width:1240px;margin:0 auto;padding:0 16px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
+
 <style id="autoar-css">
 #arsplash{position:fixed;inset:0;z-index:50;background:radial-gradient(ellipse at 50% 30%,#1d5a46,#0b3b2e 70%);color:#f3ead2;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:24px;text-align:center}
 #arsplash[hidden]{display:none}
@@ -182,6 +183,7 @@ show(0);
 mv.addEventListener('load',()=>{if(!mv.canActivateAR)document.getElementById('arnote').hidden=false});
 }
 </script>
+
 <div id="arsplash" hidden role="dialog" aria-label="Buka mod AR">
   <p class="k" id="arsk"></p><h2 id="arsh"></h2>
   <button class="go" id="arsgo">Letak di atas meja (AR)</button>
@@ -196,7 +198,8 @@ const tag=(document.querySelector('.tag')||{}).textContent||'',h1=(document.quer
 document.getElementById('arsk').textContent=tag.replace(/^e-ModPI\s*·\s*/,'');document.getElementById('arsh').textContent=h1;
 function launch(){
   if(ios){const a=document.createElement('a');a.rel='ar';a.href='model.usdz';a.append(document.createElement('img'));document.body.append(a);a.click();a.remove();}
-  else if(android){const glb=new URL('model.glb',location.href).href,fb=location.href.split('#')[0].split('?')[0]+'?web';
+  else if(android){const mv=document.querySelector('model-viewer');if(mv&&mv.canActivateAR){sp.hidden=true;mv.activateAR();return}
+    const glb=new URL('model.glb',location.href).href,fb=location.href.split('#')[0].split('?')[0]+'?web';
     location.href='intent://arvr.google.com/scene-viewer/1.0?file='+encodeURIComponent(glb)+'&mode=ar_preferred&title='+encodeURIComponent(h1)+
       '#Intent;scheme=https;package=com.google.android.googlequicksearchbox;action=android.intent.action.VIEW;S.browser_fallback_url='+encodeURIComponent(fb)+';end;';}
   else{const mv=document.querySelector('model-viewer');if(mv&&mv.canActivateAR)mv.activateAR();}
