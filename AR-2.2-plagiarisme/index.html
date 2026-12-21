@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AR 2.2 Tujuh bentuk plagiarisme</title>
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Source+Sans+3:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f7f3e8,#0d1f19);--ink:light-dark(#14231d,#efe9d8);--green:#0b3b2e;--gold:#c9a227;--soft:light-dark(#ebe3cc,#163328);--line:light-dark(#d8ccab,#2a4a3d)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Source Sans 3",system-ui,sans-serif;overflow-x:clip}
+.ar{font-family:Amiri,"Traditional Arabic",serif;direction:rtl}
+.wrap{max-width:1240px;margin:0 auto;padding:0 16px}
+header{background:var(--green);color:#f3ead2;padding:18px 0 14px}
+header p{margin:0}
+.back{color:#e8cd78;font-size:14px;text-decoration:none}
+.tag{font-size:14px;color:#e8cd78;font-weight:600}
+h1{font-size:clamp(28px,5vw,44px);line-height:1.08;margin:4px 0 8px;font-weight:800}
+.lead{max-width:64ch;color:#dfe8e2}
+.stage{background:radial-gradient(ellipse at 50% 35%,#1d5a46 0%,#0b3b2e 70%);position:relative}
+model-viewer{width:100%;height:min(58vh,560px);min-height:340px;--poster-color:transparent;background:transparent}
+.hs{width:34px;height:34px;border-radius:50%;border:2px solid #f6e7a1;background:var(--c,#0b3b2e);color:#fff;font:800 15px "Source Sans 3",sans-serif;cursor:pointer;box-shadow:0 2px 8px #0008;padding:0}
+.hs.mid{width:auto;padding:0 12px;border-radius:17px;font-size:13px}
+.hs.on{outline:4px solid #f6e7a1;animation:pulse 1.4s infinite}
+.hs.rel{outline:3px dashed #f6e7a1}
+.hs:focus-visible{outline:3px solid #fff}
+@keyframes pulse{50%{box-shadow:0 0 0 10px #f6e7a133}}
+.arbtn{position:absolute;right:12px;bottom:12px;background:#c9a227;color:#0b3b2e;border:0;border-radius:24px;padding:10px 16px;font:700 15px "Source Sans 3",sans-serif;cursor:pointer;min-height:44px}
+.hint{position:absolute;left:12px;top:10px;color:#e9e2c8;font-size:13px;margin:0}
+.arnote{margin:0;padding:8px 16px 12px;color:#e9e2c8;font-size:13px}
+.card{position:absolute;left:12px;bottom:12px;width:min(380px,calc(100% - 24px));max-height:calc(100% - 60px);overflow:auto;background:#f7f3e8;color:#14231d;border-top:6px solid var(--c,#c9a227);border-radius:8px;padding:12px 14px;box-shadow:0 6px 24px #0007;z-index:5}
+.card h3{margin:0 34px 2px 0;font-size:18px;line-height:1.2}
+.card p{margin:6px 0 0;font-size:15px;line-height:1.4}
+.card .x{position:absolute;right:6px;top:6px;width:36px;height:36px;border:0;background:transparent;font-size:24px;line-height:1;cursor:pointer;color:#14231d}
+.card .more{margin-top:8px;border:0;background:var(--c);color:#fff;border-radius:18px;padding:8px 14px;font:700 14px "Source Sans 3",sans-serif;cursor:pointer;min-height:40px}
+.pick{padding-block:18px 6px}
+.pick h2,.info h2,.quiz h2,.extra h2{font-size:22px;margin:0 0 10px;line-height:1.2}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1.5px solid var(--line);background:var(--soft);color:var(--ink);border-radius:22px;padding:9px 14px;font:600 15px "Source Sans 3",sans-serif;cursor:pointer;min-height:44px;text-align:start}
+.chip b{color:var(--c)}
+.chip.on{background:var(--c);border-color:var(--c);color:#fff}
+.chip.on b{color:#f6e7a1}
+.chip:focus-visible{outline:3px solid var(--gold)}
+.info{margin:14px auto 0;padding:18px 16px 20px;border-top:6px solid var(--c,#c9a227);background:var(--soft);max-width:1240px}
+.ttl{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 16px;align-items:baseline}
+.ttl .ar{font-size:26px;color:var(--c)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:14px 22px;margin-top:10px}
+.grid h3{font-size:15px;margin:0 0 2px;color:var(--c);text-transform:uppercase;letter-spacing:.02em}
+.grid p,.grid ul{margin:0 0 4px}
+.grid ul{padding-inline-start:18px}
+.extra{padding-block:22px 4px}
+.extra .box{background:var(--soft);border-radius:8px;padding:14px 16px}
+.extra p{margin:0 0 8px}
+.quiz{padding-block:22px 4px}
+.quiz ol{padding-inline-start:20px;margin:0}
+.quiz li{margin:0 0 14px}
+.opts{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.opt{border:1.5px solid var(--line);background:var(--bg);color:var(--ink);border-radius:18px;padding:6px 12px;font:600 14px "Source Sans 3",sans-serif;cursor:pointer;min-height:40px}
+.opt.ok{background:#2e7d4f;border-color:#2e7d4f;color:#fff}
+.opt.no{background:#a63d40;border-color:#a63d40;color:#fff}
+.fb{font-size:14px;margin-top:4px}
+.qbtn{display:none;position:absolute;right:12px;top:12px;z-index:6;background:#c9a227;color:#0b3b2e;border:0;border-radius:24px;padding:10px 18px;font:800 16px "Source Sans 3",sans-serif;min-height:48px;box-shadow:0 4px 14px #0007}
+model-viewer[ar-status="session-started"] .qbtn,model-viewer[ar-status="object-placed"] .qbtn{display:block}
+.arq{position:absolute;left:10px;right:10px;bottom:10px;z-index:7;background:#f7f3e8;color:#14231d;border-top:6px solid #c9a227;border-radius:10px;padding:12px 14px;box-shadow:0 6px 24px #0008;max-height:70%;overflow:auto}
+.arq h3{margin:0 40px 6px 0;font-size:15px;color:#9a7b14}.arq p{margin:0 0 8px;font-size:17px;line-height:1.35}
+.arq .opts .opt{background:#fff;color:#14231d;font-size:15px;min-height:44px}.arq .opts .opt.ok{background:#2e7d4f;border-color:#2e7d4f;color:#fff}.arq .opts .opt.no{background:#a63d40;border-color:#a63d40;color:#fff}
+.arq .x{position:absolute;right:6px;top:6px;width:40px;height:40px;border:0;background:transparent;font-size:26px;cursor:pointer}
+.qs{font-weight:700}
+footer{font-size:13px;opacity:.8;padding:18px 0 28px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+#card{display:none!important}
+model-viewer.buka .hs:not(.on){opacity:.2}
+</style>
+<style id="autoar-css">
+#arsplash{position:fixed;inset:0;z-index:50;background:radial-gradient(ellipse at 50% 30%,#1d5a46,#0b3b2e 70%);color:#f3ead2;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:24px;text-align:center}
+#arsplash[hidden]{display:none}
+#arsplash .k{color:#e8cd78;font-weight:700;font-size:15px;margin:0}
+#arsplash h2{font-size:clamp(26px,7vw,38px);line-height:1.15;margin:0 0 6px}
+#arsplash .go{background:#c9a227;color:#0b3b2e;border:0;border-radius:32px;padding:18px 28px;font:800 20px "Source Sans 3",system-ui,sans-serif;min-height:60px;width:min(340px,100%);cursor:pointer;box-shadow:0 6px 20px #0006}
+#arsplash .web{background:transparent;color:#f3ead2;border:1.5px solid #f3ead277;border-radius:26px;padding:12px 20px;font:600 16px "Source Sans 3",system-ui,sans-serif;min-height:48px;width:min(340px,100%);cursor:pointer}
+#arsplash p.n{font-size:14px;color:#dfe8e2;max-width:34ch;margin:4px 0 0}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <a class="back" href="../">‹ Semua AR e-ModPI</a>
+  <p class="tag">e-ModPI · AR 2.2 · Bab 2.2.2</p>
+  <h1>Tujuh bentuk plagiarisme</h1>
+  <p class="lead">Burung hantu detektif sedang menyiasat. Setiap papan amaran ialah satu bentuk plagiarisme. Ketik papan untuk penerangan dan contoh.</p>
+</div></header>
+<section class="stage" aria-label="Model 3D">
+  <model-viewer id="mv" src="model.glb" ios-src="model.usdz" alt="Tujuh papan amaran dalam separuh bulatan dan burung hantu dengan kanta pembesar di tengah"
+    camera-controls touch-action="pan-y" interaction-prompt="none" shadow-intensity="1" exposure="1.05"
+    camera-orbit="0deg 66deg 1.1m" min-camera-orbit="auto 15deg 0.39m" max-camera-orbit="auto 88deg 1.65m"
+    camera-target="0m 0.1m 0.03m" field-of-view="32deg" autoplay animation-name="Idle" ar ar-modes="webxr scene-viewer quick-look" ar-placement="floor">
+    <button class="hs" slot="hotspot-0" data-k="0" style="--c:#C0392B" data-position="-0.2050m 0.1800m -0.0505m" data-normal="0.000m 0.000m 1.000m" aria-label="1: Salinan terus">1</button><button class="hs" slot="hotspot-1" data-k="1" style="--c:#E4572E" data-position="-0.1559m 0.1800m 0.0183m" data-normal="0.000m 0.000m 1.000m" aria-label="2: Tampalan">2</button><button class="hs" slot="hotspot-2" data-k="2" style="--c:#D35400" data-position="-0.0841m 0.1800m 0.0640m" data-normal="0.000m 0.000m 1.000m" aria-label="3: Parafrasa tanpa rujukan">3</button><button class="hs" slot="hotspot-3" data-k="3" style="--c:#8E44AD" data-position="0.0000m 0.1800m 0.0800m" data-normal="0.000m 0.000m 1.000m" aria-label="4: Plagiarisme idea">4</button><button class="hs" slot="hotspot-4" data-k="4" style="--c:#A63D40" data-position="0.0841m 0.1800m 0.0640m" data-normal="0.000m 0.000m 1.000m" aria-label="5: Plagiarisme sumber">5</button><button class="hs" slot="hotspot-5" data-k="5" style="--c:#7B3F8C" data-position="0.1559m 0.1800m 0.0183m" data-normal="0.000m 0.000m 1.000m" aria-label="6: Plagiarisme terjemahan">6</button><button class="hs" slot="hotspot-6" data-k="6" style="--c:#B03A48" data-position="0.2050m 0.1800m -0.0505m" data-normal="0.000m 0.000m 1.000m" aria-label="7: Plagiarisme kendiri">7</button>
+    <div class="card" id="card" hidden></div>
+    <button class="qbtn" id="qbtn">Latihan</button><div class="arq" id="arq" hidden></div>
+    <button class="arbtn" slot="ar-button">Letak di atas meja (AR)</button>
+  </model-viewer>
+  <p class="hint">Seret untuk memutar · cubit untuk zum · ketik nombor</p>
+  <p class="arnote">Dalam mod AR: ketik bahagian model untuk memaparkan kad butiran, dan ketik kad untuk menutupnya.</p>
+  <p class="arnote" id="arnote" hidden>Mod AR tersedia apabila laman ini dibuka terus di pelayar telefon. Paparan 3D di sini berfungsi seperti biasa.</p>
+</section>
+<section class="pick wrap" aria-label="Pilih bentuk plagiarisme"><h2>Pilih bentuk plagiarisme</h2><div class="chips" id="chips"></div></section>
+<section class="info" id="info" aria-live="polite"></section>
+
+<section class="quiz wrap" aria-label="Latihan"><h2>Latihan: kenal pasti bentuk plagiarisme</h2><ol id="qz"></ol><p id="qs" class="qs"></p></section>
+<footer class="wrap">Kandungan berdasarkan modul e-ModPI Penulisan Ilmiah dalam Bidang Pengajian Islam (Projek SoTL RK112, UniSZA). Contoh bertanda ilustrasi ialah contoh latihan, bukan data kajian sebenar. Prototaip untuk semakan pasukan projek.</footer>
+<script type="module" src="https://cdn.jsdelivr.net/npm/@google/model-viewer@3.5.0/dist/model-viewer.min.js"></script>
+<script>
+{
+const K=[{"no": "1", "label": "Salinan terus", "c": "#C0392B", "ar": "", "html": "<div><h3>Penerangan</h3><p>Menyalin ayat atau perenggan tanpa tanda petikan dan rujukan.</p></div><div><h3>Contoh</h3><p>Menyalin perenggan daripada tesis di repositori ke dalam tugasan.</p></div>", "rel": [], "v": [-66.0, 68, 0.9], "mid": false}, {"no": "2", "label": "Tampalan", "c": "#E4572E", "ar": "", "html": "<div><h3>Penerangan</h3><p>Menukar beberapa perkataan tetapi struktur ayat asal dikekalkan (patchwriting).</p></div><div><h3>Contoh</h3><p>Menggantikan &quot;pendapat&quot; dengan &quot;pandangan&quot; sahaja dalam perenggan yang disalin.</p></div>", "rel": [], "v": [-44.0, 68, 0.9], "mid": false}, {"no": "3", "label": "Parafrasa tanpa rujukan", "c": "#D35400", "ar": "", "html": "<div><h3>Penerangan</h3><p>Menulis semula idea dengan perkataan sendiri tetapi tidak menyatakan sumber.</p></div><div><h3>Contoh</h3><p>Menghuraikan pembahagian manhaj tafsir kepada tahlili, ijmali, muqaran dan mawdu‘i tanpa menyebut sumbernya.</p></div>", "rel": [], "v": [-22.0, 68, 0.9], "mid": false}, {"no": "4", "label": "Plagiarisme idea", "c": "#8E44AD", "ar": "", "html": "<div><h3>Penerangan</h3><p>Mengambil kerangka, hujah atau idea asal orang lain.</p></div><div><h3>Contoh</h3><p>Menggunakan kerangka analisis seorang pengkaji seolah-olah kerangka sendiri.</p></div>", "rel": [], "v": [0.0, 68, 0.9], "mid": false}, {"no": "5", "label": "Plagiarisme sumber", "c": "#A63D40", "ar": "", "html": "<div><h3>Penerangan</h3><p>Memetik sumber primer yang tidak dirujuk sendiri, sedangkan maklumat diambil daripada sumber sekunder.</p></div><div><h3>Contoh</h3><p>Merujuk Ṣaḥīḥ al-Bukhārī sedangkan hadis itu dinukil daripada sebuah buku moden.</p></div>", "rel": [], "v": [22.0, 68, 0.9], "mid": false}, {"no": "6", "label": "Plagiarisme terjemahan", "c": "#7B3F8C", "ar": "", "html": "<div><h3>Penerangan</h3><p>Menterjemah teks bahasa lain tanpa menyatakan sumber asal.</p></div><div><h3>Contoh</h3><p>Menterjemah perenggan daripada kitab atau artikel Arab ke bahasa Melayu tanpa rujukan.</p></div>", "rel": [], "v": [44.0, 68, 0.9], "mid": false}, {"no": "7", "label": "Plagiarisme kendiri", "c": "#B03A48", "ar": "", "html": "<div><h3>Penerangan</h3><p>Menggunakan semula karya sendiri yang telah dinilai atau diterbitkan tanpa pemakluman.</p></div><div><h3>Contoh</h3><p>Menghantar ulasan karya semester lepas untuk kursus lain.</p></div>", "rel": [], "v": [66.0, 68, 0.9], "mid": false}],Q=[{"t": "Amin menyalin dua perenggan daripada tesis di repositori universiti ke dalam eseinya tanpa tanda petikan dan rujukan.", "a": 0}, {"t": "Siti menukar beberapa perkataan dalam perenggan sebuah artikel tetapi mengekalkan struktur ayatnya.", "a": 1}, {"t": "Ali menghuraikan semula rumusan seorang pengkaji tentang faktor kejayaan institusi wakaf dengan perkataannya sendiri tanpa menyebut sumber.", "a": 2}, {"t": "Farah menggunakan kerangka analisis yang dibina oleh pengkaji lain seolah-olah kerangka itu ciptaannya.", "a": 3}, {"t": "Hakim merujuk al-Muwaṭṭaʾ dalam nota kakinya, sedangkan teks itu dinukil daripada sebuah buku moden.", "a": 4}, {"t": "Nadia menterjemah satu perenggan artikel bahasa Arab ke bahasa Melayu tanpa menyatakan sumbernya.", "a": 5}, {"t": "Zaid menghantar semula ulasan karyanya dari semester lepas untuk kursus lain tanpa makluman.", "a": 6}],CAM=[0, 66, 1.1],OPTS=[{"label": "Salinan terus", "c": "#C0392B"}, {"label": "Tampalan", "c": "#E4572E"}, {"label": "Parafrasa tanpa rujukan", "c": "#D35400"}, {"label": "Plagiarisme idea", "c": "#8E44AD"}, {"label": "Plagiarisme sumber", "c": "#A63D40"}, {"label": "Plagiarisme terjemahan", "c": "#7B3F8C"}, {"label": "Plagiarisme kendiri", "c": "#B03A48"}];
+const mv=document.getElementById('mv'),info=document.getElementById('info'),chips=document.getElementById('chips'),card=document.getElementById('card');
+const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const far=innerWidth<640?1.35:1;mv.cameraOrbit=`${CAM[0]}deg ${CAM[1]}deg ${CAM[2]*far}m`;
+K.forEach((k,i)=>{const b=document.createElement('button');b.className='chip';b.style.setProperty('--c',k.c);b.dataset.k=i;b.innerHTML=`<b>${esc(k.no)}</b> ${esc(k.label)}`;b.onclick=()=>show(i,true);chips.append(b)});
+function show(i,move){const k=K[i];
+  document.querySelectorAll('.chip').forEach(c=>c.classList.toggle('on',+c.dataset.k===i));
+  document.querySelectorAll('.hs').forEach(h=>{const j=+h.dataset.k;h.classList.toggle('on',j===i);h.classList.toggle('rel',k.rel.includes(j))});
+  info.style.setProperty('--c',k.c);
+  info.innerHTML=`<div class="ttl"><h2>${esc(k.no)} · ${esc(k.label)}</h2>${k.ar?`<span class="ar">${esc(k.ar)}</span>`:''}</div>`+
+    (k.rel.length?`<p>Berkait dengan: <b>${k.rel.map(j=>esc(K[j].label)).join(', ')}</b></p>`:'')+`<div class="grid">${k.html}</div>`;
+  card.style.setProperty('--c',k.c);
+  card.innerHTML=`<button class="x" aria-label="Tutup kad">×</button><h3>${esc(k.no)} · ${esc(k.label)}</h3>${k.html.replace(/<h3>/g,'<p><b>').replace(/<\/h3>/g,'</b></p>')}<button class="more">Butiran penuh di bawah</button>`;
+  card.hidden=false;card.querySelector('.x').onclick=()=>{card.hidden=true};
+  card.querySelector('.more').onclick=()=>info.scrollIntoView({behavior:'smooth'});
+  if(move)mv.cameraOrbit=`${k.v[0]}deg ${k.v[1]}deg ${k.v[2]*far}m`;}
+document.querySelectorAll('.hs').forEach(h=>h.addEventListener('click',()=>{show(+h.dataset.k,false);anim(+h.dataset.k)}));
+document.querySelectorAll('.chip').forEach(c=>c.addEventListener('click',()=>anim(+c.dataset.k)));
+let tok=0,open=-1;
+function anim(k){const my=++tok;
+  if(open===k){open=-1;mv.classList.remove('buka');mv.animationName='Idle';mv.play();return}
+  open=k;mv.classList.add('buka');const n=K[k].no;mv.animationName='S'+n;mv.currentTime=0;mv.play({repetitions:1});
+  const hold=()=>{if(my!==tok)return;tok++;mv.animationName='S'+n+'Tahan';mv.play()};
+  mv.addEventListener('finished',hold,{once:true});setTimeout(hold,1250);}
+show(0,false);card.hidden=true;
+mv.addEventListener('load',()=>{if(!mv.canActivateAR)document.getElementById('arnote').hidden=false});
+const qb=document.getElementById('qbtn'),aq=document.getElementById('arq');
+if(qb){let i=0;
+  function ask(){if(i>=Q.length){aq.innerHTML='<button class="x" aria-label="Tutup">×</button><h3>Latihan</h3><p><b>Latihan selesai.</b> Tahniah!</p>';aq.querySelector('.x').onclick=()=>{aq.hidden=true};return}
+    const q=Q[i];aq.innerHTML=`<button class="x" aria-label="Tutup">×</button><h3>Latihan ${i+1} / ${Q.length}</h3><p>${esc(q.t)}</p><div class="opts"></div><div class="fb" aria-live="polite"></div>`;
+    aq.querySelector('.x').onclick=()=>{aq.hidden=true};const o=aq.querySelector('.opts'),fb=aq.querySelector('.fb');
+    OPTS.forEach((k,j)=>{const b=document.createElement('button');b.className='opt';b.textContent=k.label;
+      b.onclick=()=>{if(j===q.a){b.classList.add('ok');fb.textContent=q.why||'Betul!';o.querySelectorAll('button').forEach(x=>x.disabled=true);setTimeout(()=>{i++;ask()},1100)}
+        else{b.classList.add('no');fb.textContent='Belum tepat. Cuba lagi.'}};o.append(b)})}
+  qb.onclick=()=>{card.hidden=true;aq.hidden=false;if(i>=Q.length)i=0;ask()};}
+const qz=document.getElementById('qz');
+if(qz){let done=0,right=0;const qs=document.getElementById('qs');
+  Q.forEach((q,n)=>{const li=document.createElement('li');li.innerHTML=`<div>${esc(q.t)}</div><div class="opts"></div><div class="fb" aria-live="polite"></div>`;
+    const o=li.querySelector('.opts'),fb=li.querySelector('.fb');let tried=false;
+    OPTS.forEach((k,i)=>{const b=document.createElement('button');b.className='opt';b.textContent=k.label;
+      b.onclick=()=>{if(o.dataset.done)return;const ok=i===q.a;b.classList.add(ok?'ok':'no');
+        if(ok){o.dataset.done=1;done++;if(!tried)right++;fb.textContent=q.why||'Betul.';qs.textContent=`Markah: ${right} daripada ${Q.length} betul pada cubaan pertama.`}
+        else{tried=true;fb.textContent='Belum tepat. Cuba lagi.'}};o.append(b)});
+    qz.append(li)})}
+}
+</script>
+<div id="arsplash" hidden role="dialog" aria-label="Buka mod AR">
+  <p class="k" id="arsk"></p><h2 id="arsh"></h2>
+  <button class="go" id="arsgo">Letak di atas meja (AR)</button>
+  <button class="web" id="arsweb">Lihat model 3D dan nota di skrin</button>
+  <p class="n">Halakan kamera ke permukaan rata. Ketik bahagian model untuk melihat kad butiran.</p>
+</div>
+<script id="autoar-js">
+{
+const ua=navigator.userAgent,ios=/iPad|iPhone|iPod/.test(ua)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1),android=/Android/i.test(ua);
+const key='arauto:'+location.pathname,sp=document.getElementById('arsplash');
+const tag=(document.querySelector('.tag')||{}).textContent||'',h1=(document.querySelector('h1')||{}).textContent||document.title;
+document.getElementById('arsk').textContent=tag.replace(/^e-ModPI\s*·\s*/,'');document.getElementById('arsh').textContent=h1;
+function launch(){
+  if(ios){const a=document.createElement('a');a.rel='ar';a.href='model.usdz';a.append(document.createElement('img'));document.body.append(a);a.click();a.remove();}
+  else if(android){const mv=document.querySelector('model-viewer');if(mv&&mv.canActivateAR){sp.hidden=true;mv.activateAR();return}
+    const glb=new URL('model.glb',location.href).href,fb=location.href.split('#')[0].split('?')[0]+'?web';
+    location.href='intent://arvr.google.com/scene-viewer/1.0?file='+encodeURIComponent(glb)+'&mode=ar_preferred&title='+encodeURIComponent(h1)+
+      '#Intent;scheme=https;package=com.google.android.googlequicksearchbox;action=android.intent.action.VIEW;S.browser_fallback_url='+encodeURIComponent(fb)+';end;';}
+  else{const mv=document.querySelector('model-viewer');if(mv&&mv.canActivateAR)mv.activateAR();}
+}
+document.getElementById('arsgo').onclick=launch;
+document.getElementById('arsweb').onclick=()=>{sp.hidden=true};
+let seen=false;try{seen=sessionStorage.getItem(key)}catch(e){}
+const direct=!document.referrer||new URL(document.referrer).pathname===location.pathname;
+if((ios||android)&&direct&&!seen&&!/[?&]web\b/.test(location.search)){
+  try{sessionStorage.setItem(key,'1')}catch(e){}
+  sp.hidden=false;setTimeout(launch,350);
+}
+}
+</script>
+</body>
+</html>
